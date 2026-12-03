@@ -24,7 +24,7 @@ MAX_SAMPLES = 10000
 MAX_WORKERS = 1  # Уменьшили, чтобы Nginx не терял логи
 # ----------------
 
-def wait_for_waf(timeout=30):
+def wait_for_waf(timeout=120):
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
@@ -41,7 +41,8 @@ def extract_anomaly_score(tx):
     if not tx.get('messages'):
         return total_score
     for msg in tx['messages']:
-        if msg.get('ruleId') == '949110':
+        rid = str(msg.get('ruleId', ''))
+        if rid == '949110' or rid.startswith('95'):
             continue
         sev_str = str(msg.get('details', {}).get('severity', '0'))
         if sev_str == '2': total_score += 5
@@ -105,6 +106,7 @@ def run_for_paranoia_level(pl, df):
     
     if not wait_for_waf():
         print("Ошибка: WAF не запустился.")
+        print(subprocess.run(["docker", "logs", "crs_test"], capture_output=True, text=True).stdout[-3000:])
         return None
 
     if os.path.exists(LOG_FILE):
@@ -195,7 +197,7 @@ def main():
         res_df = pd.DataFrame(results)
         cols = ['Model', 'ROC-AUC', 'PR-AUC', 'TPR@1%FPR', 'FPR', 'Accuracy', 'n_test']
         print(res_df[cols].to_string(index=False))
-        res_df.to_csv('crs_all_pl_results.csv', index=False)
+        res_df.to_csv('./XSSDetector.ML/results/crs_all_pl_results.csv', index=False)
 
 if __name__ == '__main__':
     main()

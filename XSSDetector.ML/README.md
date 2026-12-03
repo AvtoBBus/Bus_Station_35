@@ -270,7 +270,7 @@ LSTM и Transformer в это сравнение не включены: их Int
 
 ### Пункт 2.5 (сравнение с OWASP CRS на независимом наборе)
 
-Выполнено на независимом тестовом наборе `mendeley_data.csv` (2999 примеров: 1908 XSS, 1091 Normal), который не участвовал в обучении моделей. Это позволяет оценить истинную обобщающую способность ML-моделей против сигнатурного WAF в условиях Out-of-Distribution (OOD). Файлы: `CRS_baseline/crs_evaluation.csv`, `crs_vs_ml_comparison.csv`, `crs_vs_ml_roc_pr.png`.
+Выполнено на независимом тестовом наборе `mendeley_data.csv` (9999 примеров), который не участвовал в обучении моделей. Это позволяет оценить истинную обобщающую способность ML-моделей против сигнатурного WAF в условиях Out-of-Distribution (OOD). Файлы: `CRS_baseline/crs_evaluation.csv`, `crs_vs_ml_comparison.csv`, `crs_vs_ml_roc_pr.png`.
 
 | Модель | ROC-AUC | PR-AUC | TPR@1%FPR | FPR | Accuracy |
 |--------|---------|--------|-----------|-----|----------|
