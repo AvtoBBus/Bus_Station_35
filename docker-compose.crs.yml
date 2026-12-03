@@ -1,0 +1,19 @@
+services:
+  modsecurity:
+    image: owasp/modsecurity-crs:nginx-alpine
+    container_name: crs_test
+    ports:
+      - "8080:8080"
+    environment:
+      - PARANOIA=${PARANOIA:-1} # Если не задана снаружи, будет 1
+      - EXECUTION_MODE=On
+      # Явно указываем, что аудит включен для всех запросов (для сбора статистики)
+      - MODSEC_AUDIT_ENGINE=On 
+      # Формат JSON (он включен по умолчанию, но лучше указать явно)
+      - MODSEC_AUDIT_LOG_FORMAT=JSON
+      # Путь к файлу лога ВНУТРИ контейнера
+      - MODSEC_AUDIT_LOG=/var/log/modsecurity/modsec_audit.log
+      - BACKEND=http://localhost:80
+    volumes:
+      # Монтируем папку. Файл внутри контейнера должен создаться.
+      - ./crs_logs:/var/log/modsecurity
